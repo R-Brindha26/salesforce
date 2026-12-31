@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karpagam College – Student Check-in</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Karpagam College – Student Check-in</h1>
+    <p class="subtitle">Choose your dream travel destination!</p>
+
+    <!-- Salesforce Web-to-Lead: the browser posts straight to Salesforce -->
+    <form id="checkin-form" method="POST" accept-charset="UTF-8"
+          action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&amp;orgId=00DQy00000bIjCg">
+
+      <input type="hidden" name="oid" value="00DQy00000bIjCg">
+      <input type="hidden" name="retURL" id="retURL" value="">
+      <input type="hidden" name="company" value="Karpagam">
+
+      <label for="last_name">Your first name</label>
+      <input type="text" id="last_name" name="last_name" maxlength="80"
+             pattern=".*\S.*" title="Please enter your first name"
+             autocomplete="given-name" required>
+
+      <!-- 00NQy00002DszZ3 = Lead.Dream_Destination__c -->
+      <label for="00NQy00002DszZ3">Dream destination</label>
+      <select id="00NQy00002DszZ3" name="00NQy00002DszZ3" title="Dream Destination" required>
+        <option value="" disabled selected>Select a destination</option>
+        <option value="Dubai">Dubai</option>
+        <option value="Singapore">Singapore</option>
+        <option value="Paris">Paris</option>
+        <option value="London">London</option>
+        <option value="Switzerland">Switzerland</option>
+        <option value="Maldives">Maldives</option>
+        <option value="Thailand">Thailand</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <!-- Shown only for "Other". Saved in the standard Lead Description field. -->
+      <div id="other-group" hidden>
+        <label for="description">Which destination?</label>
+        <input type="text" id="description" name="description" maxlength="80"
+               pattern=".*\S.*" title="Please enter your destination" disabled required>
+      </div>
+
+      <button type="submit" id="submit-button">Submit My Choice</button>
+
+      <noscript><p class="note">Please turn on JavaScript to check in.</p></noscript>
+    </form>
+  </main>
+
+  <script>
+    // Salesforce needs a full URL to send the student back to after submitting.
+    document.getElementById('retURL').value = new URL('thank-you.html', window.location.href).href;
+
+    // Ask for the destination name only when "Other" is chosen.
+    var destination = document.getElementById('00NQy00002DszZ3');
+    var otherGroup = document.getElementById('other-group');
+    var otherInput = document.getElementById('description');
+    function showOther() {
+      var isOther = destination.value === 'Other';
+      otherGroup.hidden = !isOther;
+      otherInput.disabled = !isOther; // a disabled box is neither required nor sent
+    }
+    destination.addEventListener('change', showOther);
+
+    // Stop double taps from creating two records.
+    var button = document.getElementById('submit-button');
+    document.getElementById('checkin-form').addEventListener('submit', function () {
+      button.disabled = true;
+      button.textContent = 'Submitting…';
+    });
+    // Restore the button if the student comes back with the Back button.
+    window.addEventListener('pageshow', function () {
+      button.disabled = false;
+      button.textContent = 'Submit My Choice';
+      showOther();
+    });
+  </script>
+</body>
+</html>

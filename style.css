@@ -1,0 +1,110 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(160deg, #eef5ff 0%, #f7fbff 55%, #fff7ec 100%);
+  color: #16233b;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px 24px;
+  background: #ffffff;
+  border-top: 8px solid #1f4fbf;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(22, 35, 59, 0.12);
+}
+
+h1 {
+  margin: 0 0 8px;
+  color: #163a8a;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  color: #475569;
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input[type="text"],
+select,
+button {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 10px;
+  font: inherit; /* 18px also stops iOS zooming in on focus */
+}
+
+input[type="text"],
+select {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border: 2px solid #c5d0e0;
+  background-color: #ffffff;
+  color: inherit;
+}
+
+button {
+  margin-top: 4px;
+  border: 0;
+  background: #1f4fbf;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #163a8a;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.message {
+  text-align: center;
+}
+
+.tick {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 40px;
+  line-height: 72px;
+}
+
+.note {
+  color: #b91c1c;
+  text-align: center;
+}
